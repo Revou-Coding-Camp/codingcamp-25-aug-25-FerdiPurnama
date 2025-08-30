@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portofolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-zinc-900 text-white">
+
+  <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center pl-4 pr-4 sm:pl-6 sm:pr-8 xl:pr-30 xl:pl-30 lg:pr-48 lg:pl-24 md:pr-32 md:pl-16 sm:pr-20 sm:pl-10 py-6 gap-4 sm:gap-0">
+    <h2 class="font-black text-2xl md:text-3xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 drop-shadow-[0_0_8px_rgba(34,211,238,0.6)] drop-shadow-[0_0_20px_rgba(34,211,238,0.3)] bg-clip-text text-transparent inline-block">PORTOFOLIO</h2>
+    <nav class="text-sm font-semibold md:text-base lg:text-lg">
+      <ul class="flex flex-col sm:flex-row gap-4 sm:gap-14">
+        <li><a href="#" class="cursor-pointer text-white hover:text-indigo-400 active:text-indigo-600 transition-colors duration-200 font-semibold">Home</a></li>
+        <li><a href="#hero-section" class="cursor-pointer text-white hover:text-indigo-400 active:text-indigo-600 transition-colors duration-200 font-semibold">My Profile</a></li>
+        <li><a href="#project-section" class="cursor-pointer text-white hover:text-indigo-400 active:text-indigo-600 transition-colors duration-200 font-semibold">Projects</a></li>
+        <li><a href="#message-section" class="cursor-pointer text-white hover:text-indigo-400 active:text-indigo-600 transition-colors duration-200 font-semibold">Message Me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="mx-4 sm:mx-10 md:mx-20 lg:mx-30">
+      <!-- Hero Section -->
+      <section id="hero-section" class="hero-section h-[578px] bg-blue-200 relative overflow-hidden rounded-lg">
+        <video class="absolute top-0 left-0 w-full h-full object-cover" src="assets/video/cat-train-video.mp4" autoplay muted loop playsinline></video>
+        <div class="relative z-10 flex flex-col items-center justify-center h-full text-white px-4 sm:px-14 rounded-2xl">
+          <h1 class="text-4xl md:text-5xl font-bold">Hi <span id="guest-name">Guest</span>, Welcome to My Website!</h1>
+          <p class="mt-4 text-xl md:text-2xl">My name is Ferdi Purnama</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- My Project -->
+    <section id="project-section" class="px-4 sm:px-30 py-10 font-bold">
+      <h2 class="text-2xl mb-10">My Projects</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-20">
+        <div class="transform transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-pointer">
+          <img class="rounded-lg" src="assets/images/pokedex.png" alt="">
+          <p class="mt-2 text-lg">PokeDex</p>
+        </div>
+        <div class="transform transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-pointer">
+          <img class="rounded-lg" src="assets/images/stopwatch.png" alt="">
+          <p class="mt-2 text-lg">Stopwatch</p>
+        </div>
+        <div class="transform transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-pointer">
+          <img class="rounded-lg" src="assets/images/currency-converter.png" alt="">
+          <p class="mt-2 text-lg">Currency Converter</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-4 sm:mx-10 md:mx-20 lg:mx-30">
+      <hr>
+      <!-- Message Us -->
+      <section id="message-section" class="pt-8">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+          <h2 class="mb-4 sm:mb-0 text-2xl font-bold">Message Us</h2>
+          <p id="currentDateTime" class="text-sm text-gray-300"></p>
+        </div>
+        <form action="" method="post">
+          <div class="flex flex-col gap-6">
+            <div class="flex flex-col space-y-3">
+              <!-- Field Nama -->
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+                <label for="name" class="text-white w-32">Nama</label>
+                <input type="text" id="name" name="name" class="w-full sm:w-80 bg-zinc-800 text-white border border-zinc-700 rounded px-3 py-1 focus:outline-none focus:ring focus:ring-indigo-500 mt-2">
+              </div>
+              <p id="nameError" class="text-red-500 text-sm mt-1 hidden">Nama hanya boleh huruf dan spasi</p>
+
+              <!-- Field Tanggal Lahir -->
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+                <label for="dob" class="text-white w-32">Tanggal Lahir</label>
+                <input type="date" min="1900-01-01" max="2025-12-31" id="dob" name="dob" class="w-full sm:w-80 bg-zinc-800 text-white border border-zinc-700 rounded px-3 py-1 focus:outline-none focus:ring focus:ring-indigo-500 mt-2">
+              </div>
+              <p id="dobError" class="text-red-500 text-sm mt-1 hidden">Tanggal lahir tidak valid</p>
+
+              <!-- Field Jenis Kelamin -->
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+                <label class="text-white w-32">Jenis Kelamin</label>
+                <div class="flex items-center space-x-2 mt-2">
+                  <input type="radio" id="male" name="gender" value="Laki-laki" class="accent-indigo-500">
+                  <label for="male" class="text-white">Laki-laki</label>
+                  <input type="radio" id="female" name="gender" value="Perempuan" class="accent-indigo-500">
+                  <label for="female" class="text-white">Perempuan</label>
+                </div>
+              </div>
+              <p id="genderError" class="text-red-500 text-sm mt-1 hidden">Pilih jenis kelamin</p>
+
+              <!-- Field Pesan -->
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+                <label for="message" class="text-white w-32">Pesan</label>
+                <textarea id="message" name="message" rows="3" class="w-full sm:w-80 bg-zinc-800 text-white border border-zinc-700 rounded px-3 py-2 mt-2"></textarea>
+              </div>
+              <p id="messageError" class="text-red-500 text-sm mt-1 hidden">Pesan tidak boleh kosong</p>
+
+              <button type="submit" class="w-full sm:w-114 lg:w-114 bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 text-white font-semibold px-4 py-2 rounded-lg shadow cursor-pointer mt-4">Kirim</button>
+            </div>
+          </div>
+        </form>
+        <div class="flex-3 border space-y-3 bg-zinc-800 rounded mt-6">
+          <div id="result" class="bg-zinc-800 text-white p-4 rounded hidden"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="px-4 sm:px-40 py-5 bg-zinc-800 mt-10">
+    <p class="text-center font-semibold">Created By Ferdi Purnama</p>
+  </footer>
+  
+  <script src="js/script.js"></script>
+</body>
+</html>
